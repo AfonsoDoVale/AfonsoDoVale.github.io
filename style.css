@@ -41,3 +41,65 @@
 .supporting-figures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;align-items:start}.supporting-figures>.figure:first-child{grid-row:span 2}.supporting-figures .figure-button img{max-height:none;width:100%;height:auto;object-fit:contain}
 .project-downloads{padding:40px 0 0;border-top:1px solid var(--line);margin-top:45px}.project-downloads h2{font-size:30px}.project-downloads .eyebrow{margin-bottom:16px}.download-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px}.download-grid article{background:var(--panel);border:1px solid var(--line);padding:28px}.download-grid h3{font-size:23px}.download-grid p{color:var(--muted);font-size:14px;margin:14px 0 22px}.project-detail figcaption .text-link{display:table;margin-top:10px;font-size:11px}
 @media(max-width:760px){.supporting-figures,.download-grid{grid-template-columns:1fr}.supporting-figures>.figure:first-child{grid-row:auto}.project-extra{padding:18px}.download-grid article{padding:22px}.project-lightcurves{padding:28px 0}}
+
+/* Chamaeleon I 7-band imaging research note */
+.note-copy code,.cha-table code,.cha-caption code,.cha-field-card code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em;color:var(--teal);background:#152232;padding:1px 6px;border-radius:3px}
+.cha-hero-showcase{margin:12px 0 8px}
+.cha-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.cha-edition-tabs{margin-bottom:0}
+.cha-jump{font-size:12px;color:var(--teal)}
+.cha-wide-figure .figure-button img{width:100%;max-height:none;height:auto;background:#030407;border:1px solid var(--line)}
+.cha-wide-figure figcaption,.cha-caption{font-size:12px;line-height:1.7;color:var(--muted);margin-top:14px}
+.cha-steps{margin:22px 0 0;padding-left:22px;display:grid;gap:14px;color:var(--muted);font-size:16px;line-height:1.75}
+.cha-steps strong{color:var(--ink);font-weight:500}
+.cha-table-wrap{overflow-x:auto;margin-top:26px;border:1px solid var(--line);background:var(--panel)}
+.cha-table-spacer{margin-top:20px}
+.cha-table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.55;min-width:620px}
+.cha-table th{text-align:left;font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:var(--teal);padding:13px 16px;border-bottom:1px solid var(--line);background:#0d1622;font-weight:600}
+.cha-table td{padding:12px 16px;border-top:1px solid #1d2a38;color:var(--muted);vertical-align:middle}
+.cha-table td strong{color:var(--ink);font-weight:500}
+.cha-table .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cha-rgb-table td:first-child,.cha-rgb-table td:nth-child(4){white-space:nowrap}
+.rgb-chip{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:9px;vertical-align:-1px;border:1px solid #ffffff38}
+.cha-swatch-groups{display:grid;gap:20px;margin:28px 0 6px}
+.cha-swatch-group .eyebrow{margin-bottom:10px;font-size:9px;color:var(--gold)}
+.cha-swatches{display:flex;flex-wrap:wrap;gap:10px}
+.cha-swatch{display:grid;grid-template-rows:34px auto auto;min-width:116px;border:1px solid var(--line);background:var(--panel);overflow:hidden;border-radius:3px}
+.cha-swatch i{display:block;border-bottom:1px solid #ffffff16}
+.cha-swatch b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;font-weight:600;color:var(--ink);padding:6px 9px 1px}
+.cha-swatch small{font-size:10px;color:var(--muted);padding:0 9px 7px;line-height:1.3}
+.cha-compare-block{margin-top:28px}
+.cha-hint{font-size:11px;color:var(--muted);letter-spacing:.3px}
+.cha-compare{position:relative;width:100%;overflow:hidden;border:1px solid var(--line);background:#030407;user-select:none;touch-action:pan-y}
+.cha-compare-base{display:block;width:100%;height:auto}
+.cha-compare-overlay{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos,50%)) 0 0)}
+.cha-compare-overlay img{width:100%;height:100%;object-fit:cover;display:block}
+.cha-divider{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:2px;background:var(--teal);transform:translateX(-1px);pointer-events:none;box-shadow:0 0 14px #000b}
+.cha-knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:#0b111be8;border:1.5px solid var(--teal);color:var(--teal);display:grid;place-items:center;font-size:14px;font-weight:600;box-shadow:0 4px 18px #000c}
+.cha-badge{position:absolute;top:14px;font-size:11px;font-weight:500;padding:5px 11px;background:#0b111bd9;border:1px solid #a1d4cd45;color:var(--ink);border-radius:3px;pointer-events:none;backdrop-filter:blur(6px)}
+.cha-badge-left{left:14px}
+.cha-badge-right{right:14px}
+.cha-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:4}
+.cha-context-pair .figure-button img{background:#030407;border:1px solid var(--line)}
+.cha-download-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px}
+.cha-field-card{border:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;overflow:hidden}
+.cha-field-card .figure-button img{width:100%;aspect-ratio:1;object-fit:cover;background:#030407;max-height:none}
+.cha-field-body{padding:22px;display:flex;flex-direction:column;flex:1}
+.cha-field-body .eyebrow{font-size:9px;margin-bottom:8px}
+.cha-field-body h3{font-size:22px;margin-bottom:6px}
+.cha-field-note{font-size:13px;color:var(--muted);line-height:1.55;min-height:3.1em;margin-bottom:16px}
+.cha-card-tabs{margin-bottom:16px;gap:6px}
+.cha-card-tabs button{padding:5px 11px;font-size:11px}
+.cha-dl-list{list-style:none;margin:auto 0 0;padding:0;border-top:1px solid var(--line)}
+.cha-dl-list li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #1d2a38;font-size:12px;color:var(--muted)}
+.cha-dl-list li:last-child{border-bottom:0;padding-bottom:0}
+.cha-dl-list li>span strong{color:var(--ink);font-weight:600}
+.cha-dl-links{display:flex;gap:6px;flex-shrink:0}
+.cha-dl-links a{display:inline-flex;align-items:baseline;gap:4px;padding:5px 9px;border:1px solid #38514f;border-radius:3px;font-size:11px;font-weight:600;color:var(--teal);background:#15262555;white-space:nowrap}
+.cha-dl-links a:hover{background:#a1d4cd26;border-color:var(--teal);color:#ecf0f4}
+.cha-dl-links a small{font-weight:400;font-size:10px;color:var(--muted)}
+.cha-credit-line{margin-top:22px;font-size:12px}
+.related-note .related-links{display:flex;flex-wrap:wrap;gap:14px 28px;margin-top:14px}
+@media(max-width:1050px){.cha-download-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.cha-download-grid{grid-template-columns:1fr}.cha-steps{font-size:15px}.cha-badge{font-size:9px;padding:4px 7px;top:8px}.cha-badge-left{left:8px}.cha-badge-right{right:8px}.cha-swatch{min-width:98px}}
+

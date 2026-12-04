@@ -18,3 +18,34 @@ if(document.body.dataset.page==='home'){
  const legacy={research:'research.html',observing:'observing.html',publications:'publications.html',catalogs:'catalogs.html',events:'conferences.html',contact:'contact.html'};
  const destination=legacy[location.hash.slice(1)];if(destination)location.replace(destination);
 }
+// Edition preview switchers and interactive image comparison slider (research notes).
+document.querySelectorAll('[data-edition-group]').forEach(group=>{
+ const target=group.querySelector('[data-edition-target]');
+ const image=target?.querySelector('img');
+ const caption=group.querySelector('[data-edition-caption]');
+ const buttons=group.querySelectorAll('[data-edition-btn]');
+ buttons.forEach(btn=>btn.addEventListener('click',()=>{
+  buttons.forEach(b=>{const active=b===btn;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
+  if(image&&btn.dataset.src)image.src=btn.dataset.src;
+  if(target&&btn.dataset.src)target.dataset.image=btn.dataset.src;
+  if(target&&btn.dataset.caption)target.dataset.caption=btn.dataset.caption;
+  if(caption&&btn.dataset.caption){
+   const credit=caption.querySelector('.image-credit');
+   caption.textContent=btn.dataset.caption;
+   if(credit)caption.appendChild(credit);
+  }
+ }));
+});
+document.querySelectorAll('[data-compare-root]').forEach(root=>{
+ const stage=root.querySelector('.cha-compare');
+ const range=root.querySelector('.cha-range');
+ const imgEl=root.querySelector('[data-compare-img]');
+ const labelEl=root.querySelector('[data-compare-label]');
+ range?.addEventListener('input',()=>stage?.style.setProperty('--pos',`${range.value}%`));
+ const buttons=root.querySelectorAll('[data-compare-edition]');
+ buttons.forEach(btn=>btn.addEventListener('click',()=>{
+  buttons.forEach(b=>{const active=b===btn;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
+  if(imgEl&&btn.dataset.src)imgEl.src=btn.dataset.src;
+  if(labelEl&&btn.dataset.label)labelEl.textContent=btn.dataset.label;
+ }));
+});

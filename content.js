@@ -548,6 +548,47 @@ window.PORTFOLIO = {
   ],
   "notes": [
     {
+      "slug": "cha-i-deep-images",
+      "title": "Seven-band deep-stack images of Chamaeleon I",
+      "category": "DANCe notebook · Multi-wavelength imaging",
+      "summary": "Three 24′ × 24′ optical and near-infrared views of Cha-I from our DANCe deep stacks, colour-mapped to separate young members from field stars—plus a star-aligned JWST/NIRCam comparison and full-resolution downloads.",
+      "text": "Using the raw multi-epoch deep stacks built for our Chamaeleon I DANCe survey, we produced three native-resolution colour composites covering Cha-I South, Central and North in the Caramel & Powder-Azure palette. Combining optical DECam (g, r, i, z) and near-infrared VISTA/VIRCAM (J, H, Ks) bands simultaneously traces delicate reflection nebulae, warm dust curtains, dark molecular voids and embedded young stars—offered in three tonal editions below with full-resolution JPEG and TIFF downloads.",
+      "coverImage": "assets/cha-i-images/triptych-ca1.jpg",
+      "ogImage": "assets/cha-i-images/triptych-ca1.jpg",
+      "template": "templates/cha-i-deep-images.html",
+      "related": {
+        "title": "Part of the Cha-I DANCe project",
+        "url": "cha-i.html",
+        "label": "Explore the catalogue and candidate search"
+      },
+      "references": [
+        {
+          "label": "Bouy et al. (2013) — Dynamical Analysis of Nearby Clusters (DANCe): method and data processing",
+          "url": "https://doi.org/10.1051/0004-6361/201220748"
+        },
+        {
+          "label": "Lupton et al. (2004) — Preparing red–green–blue images from CCD data (PASP 116, 133)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2004PASP..116..133L"
+        },
+        {
+          "label": "Rector et al. (2007) — Image-processing techniques for presentation-quality astronomical images",
+          "url": "https://doi.org/10.1086/510117"
+        },
+        {
+          "label": "McClure et al. (2023) — An Ice Age JWST inventory of dense molecular cloud ices in Chamaeleon I",
+          "url": "https://doi.org/10.1038/s41550-022-01875-w"
+        },
+        {
+          "label": "Esplin et al. (2017) — A census of members of the Chamaeleon I star-forming region",
+          "url": "https://doi.org/10.3847/1538-3881/aa859b"
+        },
+        {
+          "label": "do Brito do Vale et al. (2026) — Substellar population of RCW 36 (ESO POTW potw2609a contrast reference)",
+          "url": "https://doi.org/10.1051/0004-6361/202557493"
+        }
+      ]
+    },
+    {
       "slug": "rcw36-source687-burst",
       "title": "An accretion-burst candidate in RCW 36",
       "category": "RCW 36 notebook · Unpublished work",
