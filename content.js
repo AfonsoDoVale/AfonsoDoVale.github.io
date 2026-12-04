@@ -56,11 +56,11 @@ window.PORTFOLIO = {
       "blocks": [
         {
           "title": "A deep view of the southern cloud",
-          "text": "This CTIO/NEWFIRM Ks-band deep stack is an end product of our Cha-I imaging work. Combining exposures reveals faint sources against the southern cloud. DeNeb separates extended nebulosity from point sources, supporting source detection and photometry for the search for low-mass members.",
+          "text": "This seven-band colour composite combines our raw optical (CTIO Blanco/DECam g, r, i, z) and near-infrared (ESO VISTA/VIRCAM J, H, Ks) DANCe deep stacks across the southern core of Cha-I. Colour mapping separates cool blue reflection nebulae (Ced 111 around HD 97048) and warm caramel dust curtains from neutral background stars and golden-orange young members, including the Cha IRN bipolar outflow nebula.",
           "figure": {
-            "image": "assets/chai-south-newfirm-ks-labelled.png",
-            "alt": "Labelled NEWFIRM Ks-band deep stack of the southern Chamaeleon I cloud, with HD 97048, scale and orientation",
-            "caption": "Southern cloud of Chamaeleon I in our CTIO/NEWFIRM Ks-band deep stack. DeNeb-cleaned mosaic shown with a single-band intensity tint; field approximately 20.9′ × 15.7′.",
+            "image": "assets/cha-i-images/chai-south-ca2.jpg",
+            "alt": "Seven-band DANCe optical and near-infrared colour composite of southern Chamaeleon I showing HD 97048, the Ced 111 reflection nebula and the Cha IRN bipolar outflow",
+            "caption": "Southern cloud of Chamaeleon I (24′ × 24′, North up, East left) from our seven-band DANCe deep stacks (Blanco/DECam g, r, i, z + VISTA/VIRCAM J, H, Ks; CA2 Translucent Veil edition). Full-resolution downloads and the exact colour mapping are in the companion research note below.",
             "compact": false
           }
         },
@@ -68,9 +68,9 @@ window.PORTFOLIO = {
           "title": "The observations behind the catalogue",
           "text": "At about 189 pc and roughly 1–3 Myr old, Cha-I is a nearby laboratory for the planetary-mass population. Our catalogue combines deep ground-based optical and near-infrared imaging with Spitzer and WISE mid-infrared photometry. The X-shooter proposal describes approximately 36 photometric bands/instrument combinations and a roughly 25-year astrometric baseline. Combining archival epochs measures motions for faint, red sources beyond Gaia’s kinematic coverage. Deep stacks provide complementary views of the faintest sources.",
           "figure": {
-            "image": "assets/chamaeleon-dance.png",
-            "alt": "Planck 857 GHz map of the Chamaeleon clouds and a CTIO/NEWFIRM Ks-band deep-stack view near southern Chamaeleon I",
-            "caption": "Planck 857 GHz image of the Chamaeleon Clouds (left) and zoom in view near the southern cloud of Cha-I from the “deep stack” of the CTIO/NEWFIRM Ks–band (right)",
+            "image": "assets/chamaeleon-populations-planck-pm.png",
+            "alt": "Planck 857 GHz dust map of the full Chamaeleon DANCe footprint with young stellar populations overlaid on the left, and their calibrated DANCe proper-motion diagram with follow-up targets on the right",
+            "caption": "Full Chamaeleon DANCe survey footprint overlaid on the Planck 857 GHz dust map showing Cha I, Cha II and Cha III with matched literature populations (left), alongside their calibrated DANCe proper motions and TripleSpec follow-up targets (orange stars, right).",
             "compact": false
           }
         },
