@@ -58,9 +58,9 @@ window.PORTFOLIO = {
           "title": "A deep view of the southern cloud",
           "text": "This seven-band colour composite combines our raw optical (CTIO Blanco/DECam g, r, i, z) and near-infrared (ESO VISTA/VIRCAM J, H, Ks) DANCe deep stacks across the southern core of Cha-I. Colour mapping separates cool blue reflection nebulae (Ced 111 around HD 97048) and warm caramel dust curtains from neutral background stars and golden-orange young members, including the Cha IRN bipolar outflow nebula.",
           "figure": {
-            "image": "assets/cha-i-images/chai-south-ca2.jpg",
+            "image": "assets/cha-i-images/chai-south-ca1.jpg",
             "alt": "Seven-band DANCe optical and near-infrared colour composite of southern Chamaeleon I showing HD 97048, the Ced 111 reflection nebula and the Cha IRN bipolar outflow",
-            "caption": "Southern cloud of Chamaeleon I (24′ × 24′, North up, East left) from our seven-band DANCe deep stacks (Blanco/DECam g, r, i, z + VISTA/VIRCAM J, H, Ks; CA2 Translucent Veil edition). Full-resolution downloads and the exact colour mapping are in the companion research note below.",
+            "caption": "Southern cloud of Chamaeleon I (24′ × 24′, North up, East left) from our seven-band DANCe deep stacks (Blanco/DECam g, r, i, z + VISTA/VIRCAM J, H, Ks; CA1 Refined Satin edition). Full-resolution downloads and the exact colour mapping are in the companion research note below.",
             "compact": false
           }
         },
