@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Multiple young stellar populations projected against the Chamaeleon clouds — Afonso R. G. do Brito do Vale</title><meta name="description" content="Interactive Planck 857 GHz sky map, calibrated DANCe proper-motion diagram and 3D Galactic XYZ explorer of 15 confirmed and probable young stellar populations projected against Chamaeleon, with direct paper and VizieR table links."><meta name="robots" content="index,follow"><link rel="canonical" href="https://afonsodovale.github.io/chamaeleon-populations.html"><meta property="og:type" content="website"><meta property="og:title" content="Multiple young stellar populations projected against the Chamaeleon clouds — Afonso R. G. do Brito do Vale"><meta property="og:description" content="Interactive Planck 857 GHz sky map, calibrated DANCe proper-motion diagram and 3D Galactic XYZ explorer of 15 confirmed and probable young stellar populations projected against Chamaeleon, with direct paper and VizieR table links."><meta property="og:url" content="https://afonsodovale.github.io/chamaeleon-populations.html"><meta property="og:image" content="https://afonsodovale.github.io/assets/cha-populations/populations-cover.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b111b"><link rel="icon" href="assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<body data-page="notes"><a class="skip" href="#main">Skip to content</a><header class="header"><a class="brand" href="index.html" aria-label="Afonso R. G. do Brito do Vale, home"><img src="assets/mark.svg" alt="" width="30" height="30"><span>Afonso R. G. <b>do Brito do Vale</b><small>ASTROPHYSICS</small></span></a><button class="menu" aria-expanded="false" aria-controls="navigation">Menu <span aria-hidden="true">☰</span></button><nav id="navigation" aria-label="Main navigation"><a href="index.html">Home</a><a href="research.html">Research</a><a href="cv.html">Curriculum Vitae et Studiorum</a><a href="notes.html" class="active">Research Notes</a><a href="contact.html">Get in touch ↗</a></nav></header>
+<main id="main"><div class="page-heading wrap"><p class="eyebrow">DANCe notebook · Interactive kinematics</p><h1>Multiple young stellar populations projected against the Chamaeleon clouds</h1><p class="page-lead">An interactive Planck 857 GHz map, calibrated proper-motion diagram and 3D Galactic XYZ explorer covering 15 confirmed and probable young populations across Chamaeleon—with every data point linked to its original paper and VizieR table.</p></div><article class="wrap note-article"><div class="note-copy"><p>When we search for the faintest brown dwarfs and planetary-mass objects in Chamaeleon I, the cloud itself is only one layer along the line of sight. Across the full 15° × 11° DANCe footprint covering Cha I, Cha II and Cha III, fifteen distinct young clusters, associations and moving groups overlap in projection—spanning ages from ~1 Myr to ~50 Myr and distances from ~60 pc to nearly 280 pc. Below, every one of the 492 matched literature sources (solid = spectroscopically confirmed, open = probable) can be clicked to open the original discovery article and jump straight to its row in VizieR, accompanied by a linked 3D Galactic Cartesian (X, Y, Z) view.</p></div><section class="pop-explorer" id="interactive-map" aria-labelledby="pop-map-title">
+  <div class="pop-explorer-head">
+    <div>
+      <p class="eyebrow">INTERACTIVE EXPLORER · CLICK ANY DATA POINT</p>
+      <h2 id="pop-map-title">Planck 857 GHz dust map &amp; calibrated proper motions</h2>
+    </div>
+    <div class="pop-quick-jumps">
+      <a class="text-link" href="#xyz-3d">3D Galactic XYZ ↓</a>
+      <a class="text-link" href="#populations-table">Populations table ↓</a>
+    </div>
+  </div>
+
+  <div class="pop-toolbar">
+    <div class="filters pop-seg" role="group" aria-label="Membership tier filter">
+      <button type="button" class="active" aria-pressed="true" data-pop-mode="both">Known + Probable</button>
+      <button type="button" aria-pressed="false" data-pop-mode="known">Known only (spectra)</button>
+    </div>
+    <div class="filters pop-seg" role="group" aria-label="Proper-motion axis range">
+      <button type="button" class="active" aria-pressed="true" data-pm-range="zoom">PM zoom</button>
+      <button type="button" aria-pressed="false" data-pm-range="full">Full range</button>
+    </div>
+    <label class="pop-toggle"><input type="checkbox" id="pop-chk-targets" checked> Follow-up targets</label>
+    <label class="pop-toggle"><input type="checkbox" id="pop-chk-err" checked> Target error bars</label>
+    <div class="pop-mini-actions">
+      <button type="button" class="pop-mini-btn" data-pop-all>All</button>
+      <button type="button" class="pop-mini-btn" data-pop-none>Clear</button>
+    </div>
+    <div class="pop-search-wrap">
+      <input type="search" id="pop-search" placeholder="Search star, SpT, Gaia ID, author…" autocomplete="off" aria-label="Search literature sources">
+      <div class="pop-search-drop" id="pop-search-results" hidden></div>
+    </div>
+  </div>
+
+  <div class="pop-plot-frame">
+    <div class="pop-sky-wrap">
+      <canvas id="pop-sky-canvas" aria-label="Interactive Planck 857 GHz dust map with young stellar populations projected across Chamaeleon"></canvas>
+    </div>
+    <div class="pop-pm-wrap">
+      <canvas id="pop-pm-canvas" aria-label="Interactive calibrated DANCe proper-motion diagram of young stellar populations and follow-up targets"></canvas>
+    </div>
+  </div>
+
+  <p class="pop-legend-hint">Click a population to toggle visibility; double-click to isolate it. The same filter updates the 3D XYZ cube below.</p>
+  <div class="pop-legend" id="pop-legend" role="group" aria-label="Filter projected populations"></div>
+
+  <div class="pop-inspector-slot" id="pop-inspector" aria-live="polite"></div>
+  <noscript><p class="pop-noscript">Enable JavaScript to interact with individual sources and table links, or inspect the static figure at the bottom of this note.</p></noscript>
+</section>
+
+<section class="note-section pop-xyz-section" id="xyz-3d" aria-labelledby="pop-xyz-title">
+  <div class="note-copy">
+    <p class="eyebrow">THREE-DIMENSIONAL DISTRIBUTION · 417 SOURCES WITH DISTANCES</p>
+    <h2 id="pop-xyz-title">Galactic Cartesian (X, Y, Z) view</h2>
+    <p>In sky projection alone, foreground moving groups and background associations overlap seamlessly with the Chamaeleon dark clouds. Unfolding the same confirmed and probable literature sample into right-handed heliocentric Galactic coordinates—with <em>X</em> towards the Galactic Centre, <em>Y</em> in the direction of rotation (<em>l</em> = 90°) and <em>Z</em> towards the North Galactic Pole—separates the foreground swarm around 80–115 pc (ε Cha, η Cha, LCC A0, Tuc-Hor, Carina, Argus and ThOrCol) from the embedded cloud cores near 190–198 pc (Cha I, Cha II, CHA-4 and SCYA 106) and the background northern fringe of Carina–Musca beyond 200 pc.</p>
+  </div>
+
+  <div class="pop-toolbar">
+    <div class="filters pop-seg" role="group" aria-label="3D camera preset">
+      <button type="button" class="active" aria-pressed="true" data-xyz-snap="3d">3D</button>
+      <button type="button" aria-pressed="false" data-xyz-snap="xy">X–Y</button>
+      <button type="button" aria-pressed="false" data-xyz-snap="xz">X–Z</button>
+      <button type="button" aria-pressed="false" data-xyz-snap="yz">Y–Z</button>
+    </div>
+    <label class="pop-slider-wrap">Max <em>d</em>:
+      <input type="range" id="pop-xyz-dmax" min="140" max="680" step="10" value="320" aria-label="Maximum distance displayed in parsecs">
+      <span id="pop-xyz-dmax-val">320 pc</span>
+    </label>
+    <label class="pop-toggle"><input type="checkbox" id="pop-xyz-derr"> 16–84% distance bars</label>
+    <label class="pop-toggle"><input type="checkbox" id="pop-xyz-sight" checked> Sun &amp; Cha I sightline</label>
+    <label class="pop-toggle"><input type="checkbox" id="pop-xyz-light"> Light backdrop</label>
+  </div>
+
+  <div class="pop-xyz-frame">
+    <canvas id="pop-xyz-canvas" aria-label="Interactive 3D Galactic Cartesian XYZ plot of confirmed and probable young stellar populations toward Chamaeleon"></canvas>
+    <p class="pop-xyz-status" id="pop-xyz-status">Drag to orbit · scroll to zoom</p>
+  </div>
+
+  <div class="pop-legend" id="pop-xyz-legend" role="group" aria-label="Filter populations in 3D view"></div>
+  <div class="pop-inspector-slot" id="pop-xyz-inspector" aria-live="polite"></div>
+</section>
+
+<section class="note-section" id="populations-table">
+  <div class="note-copy">
+    <h2>The fifteen projected populations</h2>
+    <p>All 492 unique literature sources matched inside the full DANCe Chamaeleon footprint (roughly 15° × 11° across Cha I, Cha II and Cha III) are grouped into two evidence tiers: <strong>confirmed members</strong> backed by spectroscopy (filled symbols) and <strong>probable members</strong> identified via kinematics, Gaia photometry or X-ray emission (open symbols). Note that <em>Chamaeleon III</em> is visible as a prominent dark filament east of Cha I in the Planck map, but remains largely quiescent and contributes no confirmed young cluster here.</p>
+  </div>
+  <div class="cha-table-wrap">
+    <table class="cha-table pop-summary-table">
+      <thead>
+        <tr>
+          <th>Population</th>
+          <th>Type</th>
+          <th>Typical <em>d</em></th>
+          <th>Age</th>
+          <th>Primary literature sources</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="pop-tbl-name"><span data-pop-glyph="cha_i"></span><strong>Cha I</strong></span></td>
+          <td>Cluster</td>
+          <td>~190 pc</td>
+          <td>1–3 Myr</td>
+          <td><a href="https://doi.org/10.3847/1538-3881/aa859b" target="_blank" rel="noopener">Esplin+2017</a>, <a href="https://doi.org/10.1051/0004-6361/201629698" target="_blank" rel="noopener">Sacco+2017</a>, <a href="https://doi.org/10.1051/0004-6361/202039899" target="_blank" rel="noopener">Kubiak+2021</a>, <a href="https://doi.org/10.1051/0004-6361/202039606" target="_blank" rel="noopener">Galli+2021</a>, <a href="https://doi.org/10.3847/1538-3881/ab339a" target="_blank" rel="noopener">Kounkel &amp; Covey 2019</a>, <a href="https://arxiv.org/abs/2105.09338" target="_blank" rel="noopener">Kerr+2021</a></td>
+        </tr>
+        <tr>
+          <td><span class="pop-tbl-name"><span data-pop-glyph="cha_ii"></span><strong>Cha II</strong></span></td>
+          <td>Cluster</td>
+          <td>~197 pc</td>
+          <td>1–4 Myr</td>
+          <td><a href="https://ui.adsabs.harvard.edu/abs/2008ApJ...680.1295S" target="_blank" rel="noopener">Spezzi+2008</a>, <a href="https://arxiv.org/abs/2105.09338" target="_blank" rel="noopener">Kerr+2021</a></td>
+        </tr>
+        <tr>
+          <td><span class="pop-tbl-name"><span data-pop-glyph="eps_cha"></span><strong>ε Cha</strong></span></td>
+          <td>Association</td>
+          <td>~102 pc</td>
+          <td>3–8 Myr</td>
+          <td><a href="https://doi.org/10.1093/mnras/stt1375" target="_blank" rel="noopener">Murphy+2013</a>, <a href="https://doi.org/10.1051/0004-6361/201629698" target="_blank" rel="noopener">Sacco+2017</a>, <a href="https://doi.org/10.1051/0004-6361/202039899" target="_blank" rel="noopener">Kubiak+2021</a></td>
+        </tr>
+        <tr>
+          <td><span class="pop-tbl-name"><span data-pop-glyph="eta_cha"></span><strong>η Cha</strong></span></td>
+          <td>Cluster</td>
+          <td>~99 pc</td>
+          <td>8–12 Myr</td>
+          <td><a href="https://doi.org/10.1051/0004-6361/202141531" target="_blank" rel="noopener">Robrade+2022</a> (eROSITA; 1 halo star inside SW edge)</td>
+        </tr>
+        <tr>
+          <td><span class="pop-tbl-name"><span data-pop-glyph="octans"></span><strong>Octans</strong></span></td>
+          <td>Moving group</td>
+          <td>~107–151 pc</td>
+          <td>30–40 Myr</td>
+          <td><a href="https://doi.org/10.1093/mnras/stu2642" target="_blank" rel="noopener">Murphy &amp; Lawson 2015</a> (<a href="https://arxiv.org/abs/2406.12686" target="_blank" rel="noopener">Galli+2024</a>)</td>
+        </tr>
+        <tr>
+          <td><span class="pop-tbl-name"><span data-pop-glyph="tuc_hor"></span><strong>Tuc-Hor</strong></span></td>
+          <td>Moving group</td>
+          <td>~46–108 pc</td>
+          <td>40–45 Myr</td>
+          <td><a href="https://arxiv.org/abs/2409.06092" target="_blank" rel="noopener">Luhman 2024</a> (Table 3)</td>
+        </tr>
+        <tr>
+          <td><span class="pop-tbl-name"><span data-pop-glyph="lcc_a0"></span><strong>LCC A0</strong></span></td>
+          <td>Association</td>
+          <td>~101 pc</td>
+          <td>~10 Myr</td>
+          <td><a href="https://doi.org/10.3847/1538-4357/aad90e" target="_blank" rel="noopener">Goldman+2018</a></td>
+        </tr>
+        <tr>
+          <td><span class="pop-tbl-name"><span data-pop-glyph="cha_4"></span><strong>CHA-4</strong></span></td>
+          <td>Association</td>
+          <td>~193–202 pc</td>
+          <td>~37 Myr</td>
+          <td><a href="https://arxiv.org/abs/2105.09338" target="_blank" rel="noopener">Kerr+2021</a> (SPYGLASS I · TLC 21 / EOM 4)</td>
+        </tr>
+        <tr>
+          <td><span class="pop-tbl-name"><span data-pop-glyph="sco_cen"></span><strong>Sco-Cen</strong></span></td>
+          <td>Association</td>
+          <td>~110–190 pc</td>
+          <td>5–20 Myr</td>
+          <td><a href="https://arxiv.org/abs/2105.09338" target="_blank" rel="noopener">Kerr+2021</a>, <a href="https://doi.org/10.3847/1538-4357/ace5b3" target="_blank" rel="noopener">Kerr+2023</a> (SCYA 103)</td>
+        </tr>
+        <tr>
+          <td><span class="pop-tbl-name"><span data-pop-glyph="carina_musca"></span><strong>Carina–Musca</strong></span></td>
+          <td>Association</td>
+          <td>~245–268 pc</td>
+          <td>~28 Myr</td>
+          <td><a href="https://arxiv.org/abs/2105.09338" target="_blank" rel="noopener">Kerr+2021</a>, <a href="https://doi.org/10.3847/1538-4357/ace5b3" target="_blank" rel="noopener">Kerr+2023</a> (SCYA 109)</td>
+        </tr>
+        <tr>
+          <td><span class="pop-tbl-name"><span data-pop-glyph="argus"></span><strong>Argus</strong></span></td>
+          <td>Moving group</td>
+          <td>~76–132 pc</td>
+          <td>40–50 Myr</td>
+          <td><a href="https://arxiv.org/abs/2202.02699" target="_blank" rel="noopener">Lee, Song &amp; Murphy 2022</a> (status debated)</td>
+        </tr>
+        <tr>
+          <td><span class="pop-tbl-name"><span data-pop-glyph="carina"></span><strong>Carina</strong></span></td>
+          <td>Moving group</td>
+          <td>~93–118 pc</td>
+          <td>40–45 Myr</td>
+          <td><a href="https://arxiv.org/abs/2202.02699" target="_blank" rel="noopener">Lee, Song &amp; Murphy 2022</a></td>
+        </tr>
+        <tr>
+          <td><span class="pop-tbl-name"><span data-pop-glyph="car_ext"></span><strong>Carina-Ext</strong></span></td>
+          <td>Association</td>
+          <td>~78–115 pc</td>
+          <td>~40 Myr</td>
+          <td><a href="https://arxiv.org/abs/2409.06092" target="_blank" rel="noopener">Luhman 2024</a> (Table 3)</td>
+        </tr>
+        <tr>
+          <td><span class="pop-tbl-name"><span data-pop-glyph="thorcol"></span><strong>ThOrCol</strong></span></td>
+          <td>Moving group</td>
+          <td>~63–113 pc</td>
+          <td>20–45 Myr</td>
+          <td><a href="https://arxiv.org/abs/2202.02699" target="_blank" rel="noopener">Lee, Song &amp; Murphy 2022</a></td>
+        </tr>
+        <tr>
+          <td><span class="pop-tbl-name"><span data-pop-glyph="ft94_p82"></span><strong>SCYA 106</strong></span></td>
+          <td>Association</td>
+          <td>~188–202 pc</td>
+          <td>~29 Myr</td>
+          <td><a href="https://doi.org/10.3847/1538-4357/ace5b3" target="_blank" rel="noopener">Kerr+2023</a> (SPYGLASS IV · Table 1 &amp; Table 3)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pop-glossary">
+    <h3>Decoding the shorthand labels</h3>
+    <dl>
+      <div>
+        <dt>SCYA 106 <span>(fT94/P82)</span></dt>
+        <dd>Catalogue group #106 in SPYGLASS IV (<a href="https://doi.org/10.3847/1538-4357/ace5b3" target="_blank" rel="noopener">Kerr, Kraus &amp; Rizzuto 2023, Table 3</a>): a 29 Myr association of 43 founding young stars centred east of Chamaeleon at (<em>l</em> = 308.6°, <em>b</em> = −19.7°), <em>d</em> = 188 ± 29 pc. Its cross-match shorthand <code>fT94/P82</code> denotes a <em>fragment</em> matching <strong>Theia 94</strong> (Kounkel &amp; Covey 2019) and <strong>P82</strong> (Prisinzano et al. 2022). Its western fringe clips the eastern edge of our DANCe footprint.</dd>
+      </div>
+      <div>
+        <dt>CHA-4 <span>(TLC 21 / EOM 4)</span></dt>
+        <dd>The oldest and sparsest subgroup identified inside the Chamaeleon complex by SPYGLASS I (<a href="https://arxiv.org/abs/2105.09338" target="_blank" rel="noopener">Kerr et al. 2021, Table 7</a>), aged ~37 Myr south of Cha I at ~193–202 pc, with partial overlap with Theia 94.</dd>
+      </div>
+      <div>
+        <dt>ThOrCol <span>(32 Ori + Columba)</span></dt>
+        <dd>Combined kinematic model merging the <strong>32 Orionis</strong> and <strong>Columba</strong> moving groups in the Bayesian selection of <a href="https://arxiv.org/abs/2202.02699" target="_blank" rel="noopener">Lee, Song &amp; Murphy (2022)</a>.</dd>
+      </div>
+      <div>
+        <dt>LCC A0 <span>(Lower Centaurus Crux)</span></dt>
+        <dd>Foreground co-moving subgroup (~10 Myr, ~101 pc) from <a href="https://doi.org/10.3847/1538-4357/aad90e" target="_blank" rel="noopener">Goldman et al. (2018)</a> that overlaps closely with ε Cha in both position and proper motion.</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section class="note-section" id="method-notes">
+  <div class="note-copy">
+    <h2>Astrometry, distances &amp; follow-up targets</h2>
+    <p>Because DANCe proper motions are measured relative to background field stars, they are anchored onto the Gaia ICRS frame before plotting using a mean zero-point offset of <code>Δμ_α* = −6.39</code> and <code>Δμ_δ = +2.48 mas yr⁻¹</code>. Distances for the 3D Galactic Cartesian explorer follow a strict precision hierarchy using only sources with clean astrometry (<code>RUWE &lt; 1.4</code>, parallax <code>S/N ≥ 3</code>): zero-point-corrected Gaia DR3 (201 stars), Gaia DR3 (100), Gaia DR4 (73), and published catalogue parallaxes or distances (43) where Gaia solutions were outside the cached tables.</p>
+    <p>Note that clustering algorithms such as HDBSCAN in SPYGLASS I/IV sometimes group peripheral Cha I or ε Cha stars under the broader <strong>Sco-Cen</strong> (SCYA 103) envelope; in this explorer, stars classified in more than one study retain <em>all</em> of their individual paper and table references when clicked. The 25 golden stars mark the unique union of our spectroscopic follow-up candidates from the ESO VLT/X-shooter Period 117 programme (10 targets) and our NOIRLab SOAR/TripleSpec 4.1 proposal for 2027A (20 targets, 5 shared).</p>
+  </div>
+</section>
+
+<section class="note-section" id="static-figure">
+  <div class="note-copy">
+    <h2>Static figure</h2>
+    <p>Need a flat version for slides or printing? Click below to enlarge, or download the full-resolution PNG directly.</p>
+  </div>
+  <figure class="figure feature-figure pop-static-fig">
+    <button class="figure-button" data-image="assets/chamaeleon-populations-planck-pm.png" data-alt="Planck 857 GHz dust map of the Chamaeleon DANCe footprint with 15 confirmed and probable young stellar populations on the left, and calibrated DANCe proper motions with 25 golden follow-up target stars on the right" data-caption="Full Chamaeleon DANCe footprint overlaid on the Planck 857 GHz dust map showing 15 confirmed (filled) and probable (open) young stellar populations alongside their calibrated DANCe proper motions and 25 follow-up targets (golden stars)." aria-label="Enlarge static Planck and proper-motion overview figure">
+      <img src="assets/chamaeleon-populations-planck-pm.png" alt="Planck 857 GHz dust map of the Chamaeleon DANCe footprint with 15 confirmed and probable young stellar populations on the left, and calibrated DANCe proper motions with 25 golden follow-up target stars on the right" loading="lazy">
+    </button>
+    <figcaption>
+      Full-field Planck 857 GHz dust map (left) and calibrated DANCe proper-motion diagram (right) showing confirmed spectroscopic members (filled), probable members (open) and the 25 unique follow-up target stars (golden stars).
+      <a class="text-link" href="assets/chamaeleon-populations-planck-pm.png" download="chamaeleon_populations_planck_pm_known_probable.png">Download full-resolution PNG ↓</a>
+    </figcaption>
+  </figure>
+</section>
+
+<script defer src="assets/cha-populations/populations-data.js"></script>
+<script defer src="assets/cha-populations/populations-viewer.js"></script>
+<section class="note-references"><h2>Further reading</h2><ul><li><a class="text-link" href="https://doi.org/10.3847/1538-3881/aa859b" target="_blank" rel="noopener">Esplin et al. (2017) — A Survey for Planetary-mass Brown Dwarfs in Chamaeleon I (AJ 154, 46) ↗</a></li><li><a class="text-link" href="https://doi.org/10.1051/0004-6361/201629698" target="_blank" rel="noopener">Sacco et al. (2017) — The Gaia-ESO Survey: structural and dynamical properties of Chamaeleon I (A&amp;A 601, A97) ↗</a></li><li><a class="text-link" href="https://doi.org/10.1051/0004-6361/202039899" target="_blank" rel="noopener">Kubiak et al. (2021) — New young stars towards Chamaeleon I and ε Cha (A&amp;A 650, A48) ↗</a></li><li><a class="text-link" href="https://doi.org/10.1051/0004-6361/202039606" target="_blank" rel="noopener">Galli et al. (2021) — Chamaeleon DANCe: revisiting the census of Cha I and II with Gaia (A&amp;A 646, A46) ↗</a></li><li><a class="text-link" href="https://ui.adsabs.harvard.edu/abs/2008ApJ...680.1295S" target="_blank" rel="noopener">Spezzi et al. (2008) — The young population of Chamaeleon II (ApJ 680, 1295) ↗</a></li><li><a class="text-link" href="https://doi.org/10.1093/mnras/stt1375" target="_blank" rel="noopener">Murphy, Lawson &amp; Bessell (2013) — Re-examining the membership and origin of the ε Cha association (MNRAS 435, 1325) ↗</a></li><li><a class="text-link" href="https://doi.org/10.1051/0004-6361/202141531" target="_blank" rel="noopener">Robrade et al. (2022) — The η Chamaeleontis cluster in X-rays with eROSITA (A&amp;A 661, A34) ↗</a></li><li><a class="text-link" href="https://doi.org/10.1093/mnras/stu2642" target="_blank" rel="noopener">Murphy &amp; Lawson (2015) — New low-mass members of the Octans association (MNRAS 447, 1267) ↗</a></li><li><a class="text-link" href="https://arxiv.org/abs/2406.12686" target="_blank" rel="noopener">Galli et al. (2024) — Reappraisal of the Octans association with Gaia DR3 (A&amp;A 689, A11) ↗</a></li><li><a class="text-link" href="https://arxiv.org/abs/2409.06092" target="_blank" rel="noopener">Luhman (2024) — A Census of Young Moving Groups and Associations with Gaia DR3 (AJ 168, 159) ↗</a></li><li><a class="text-link" href="https://doi.org/10.3847/1538-4357/aad90e" target="_blank" rel="noopener">Goldman et al. (2018) — A Large Moving Group within the Lower Centaurus Crux Association (ApJ 868, 32) ↗</a></li><li><a class="text-link" href="https://doi.org/10.3847/1538-3881/ab339a" target="_blank" rel="noopener">Kounkel &amp; Covey (2019) — Untangling the Galaxy I: Local Structure and Star Formation History (AJ 158, 122) ↗</a></li><li><a class="text-link" href="https://arxiv.org/abs/2105.09338" target="_blank" rel="noopener">Kerr et al. (2021) — SPYGLASS I: Stars with Photometrically Young Gaia Luminosities (ApJ 917, 23) ↗</a></li><li><a class="text-link" href="https://doi.org/10.3847/1538-4357/ace5b3" target="_blank" rel="noopener">Kerr, Kraus &amp; Rizzuto (2023) — SPYGLASS IV: New Stellar Survey of Recent Star Formation within 1 kpc (ApJ 954, 134) ↗</a></li><li><a class="text-link" href="https://arxiv.org/abs/2202.02699" target="_blank" rel="noopener">Lee, Song &amp; Murphy (2022) — Low-mass cool dwarfs of nearby young moving groups from Gaia EDR3 (MNRAS 511, 6179) ↗</a></li></ul></section><aside class="related-note"><h2>Part of the Cha-I DANCe project</h2><a class="text-link" href="cha-i.html">Explore the catalogue and candidate search <span aria-hidden="true">→</span></a></aside><div class="page-end"><a class="text-link" href="notes.html">All research notes <span aria-hidden="true">→</span></a></div></article></main>
+<footer class="wrap"><span>© <span id="year">2026</span> Afonso R. G. do Brito do Vale</span><a href="contact.html">Get in touch ↗</a></footer>
+<dialog id="image-dialog" aria-labelledby="image-caption"><button class="dialog-close" aria-label="Close image">Close ×</button><img id="expanded-image" alt=""><p id="image-caption"></p></dialog></body></html>

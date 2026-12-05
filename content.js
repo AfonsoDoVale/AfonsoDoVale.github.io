@@ -69,8 +69,8 @@ window.PORTFOLIO = {
           "text": "At about 189 pc and roughly 1–3 Myr old, Cha-I is a nearby laboratory for the planetary-mass population. Our catalogue combines deep ground-based optical and near-infrared imaging with Spitzer and WISE mid-infrared photometry. The X-shooter proposal describes approximately 36 photometric bands/instrument combinations and a roughly 25-year astrometric baseline. Combining archival epochs measures motions for faint, red sources beyond Gaia’s kinematic coverage. Deep stacks provide complementary views of the faintest sources.",
           "figure": {
             "image": "assets/chamaeleon-populations-planck-pm.png",
-            "alt": "Planck 857 GHz dust map of the full Chamaeleon DANCe footprint with young stellar populations overlaid on the left, and their calibrated DANCe proper-motion diagram with follow-up targets on the right",
-            "caption": "Full Chamaeleon DANCe survey footprint overlaid on the Planck 857 GHz dust map showing Cha I, Cha II and Cha III with matched literature populations (left), alongside their calibrated DANCe proper motions and TripleSpec follow-up targets (orange stars, right).",
+            "alt": "Planck 857 GHz dust map of the full Chamaeleon DANCe footprint with 15 confirmed and probable young stellar populations overlaid on the left, and their calibrated DANCe proper-motion diagram with 25 golden follow-up target stars on the right",
+            "caption": "Full Chamaeleon DANCe survey footprint overlaid on the Planck 857 GHz dust map showing Cha I, Cha II and Cha III with 15 projected young stellar populations—spectroscopically confirmed members as filled symbols and probable members as open symbols (left)—alongside their calibrated DANCe proper motions and the 25 unique VLT/X-shooter and SOAR/TripleSpec follow-up targets (golden stars, right). An interactive version linking every source to its discovery paper and VizieR table is in the research note below.",
             "compact": false
           }
         },
@@ -547,6 +547,83 @@ window.PORTFOLIO = {
     }
   ],
   "notes": [
+    {
+      "slug": "chamaeleon-populations",
+      "title": "Multiple young stellar populations projected against the Chamaeleon clouds",
+      "category": "DANCe notebook · Interactive kinematics",
+      "summary": "An interactive Planck 857 GHz map, calibrated proper-motion diagram and 3D Galactic XYZ explorer covering 15 confirmed and probable young populations across Chamaeleon—with every data point linked to its original paper and VizieR table.",
+      "text": "When we search for the faintest brown dwarfs and planetary-mass objects in Chamaeleon I, the cloud itself is only one layer along the line of sight. Across the full 15° × 11° DANCe footprint covering Cha I, Cha II and Cha III, fifteen distinct young clusters, associations and moving groups overlap in projection—spanning ages from ~1 Myr to ~50 Myr and distances from ~60 pc to nearly 280 pc. Below, every one of the 492 matched literature sources (solid = spectroscopically confirmed, open = probable) can be clicked to open the original discovery article and jump straight to its row in VizieR, accompanied by a linked 3D Galactic Cartesian (X, Y, Z) view.",
+      "coverImage": "assets/cha-populations/populations-cover.jpg",
+      "ogImage": "assets/cha-populations/populations-cover.jpg",
+      "template": "templates/chamaeleon-populations.html",
+      "related": {
+        "title": "Part of the Cha-I DANCe project",
+        "url": "cha-i.html",
+        "label": "Explore the catalogue and candidate search"
+      },
+      "references": [
+        {
+          "label": "Esplin et al. (2017) — A Survey for Planetary-mass Brown Dwarfs in Chamaeleon I (AJ 154, 46)",
+          "url": "https://doi.org/10.3847/1538-3881/aa859b"
+        },
+        {
+          "label": "Sacco et al. (2017) — The Gaia-ESO Survey: structural and dynamical properties of Chamaeleon I (A&A 601, A97)",
+          "url": "https://doi.org/10.1051/0004-6361/201629698"
+        },
+        {
+          "label": "Kubiak et al. (2021) — New young stars towards Chamaeleon I and ε Cha (A&A 650, A48)",
+          "url": "https://doi.org/10.1051/0004-6361/202039899"
+        },
+        {
+          "label": "Galli et al. (2021) — Chamaeleon DANCe: revisiting the census of Cha I and II with Gaia (A&A 646, A46)",
+          "url": "https://doi.org/10.1051/0004-6361/202039606"
+        },
+        {
+          "label": "Spezzi et al. (2008) — The young population of Chamaeleon II (ApJ 680, 1295)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2008ApJ...680.1295S"
+        },
+        {
+          "label": "Murphy, Lawson & Bessell (2013) — Re-examining the membership and origin of the ε Cha association (MNRAS 435, 1325)",
+          "url": "https://doi.org/10.1093/mnras/stt1375"
+        },
+        {
+          "label": "Robrade et al. (2022) — The η Chamaeleontis cluster in X-rays with eROSITA (A&A 661, A34)",
+          "url": "https://doi.org/10.1051/0004-6361/202141531"
+        },
+        {
+          "label": "Murphy & Lawson (2015) — New low-mass members of the Octans association (MNRAS 447, 1267)",
+          "url": "https://doi.org/10.1093/mnras/stu2642"
+        },
+        {
+          "label": "Galli et al. (2024) — Reappraisal of the Octans association with Gaia DR3 (A&A 689, A11)",
+          "url": "https://arxiv.org/abs/2406.12686"
+        },
+        {
+          "label": "Luhman (2024) — A Census of Young Moving Groups and Associations with Gaia DR3 (AJ 168, 159)",
+          "url": "https://arxiv.org/abs/2409.06092"
+        },
+        {
+          "label": "Goldman et al. (2018) — A Large Moving Group within the Lower Centaurus Crux Association (ApJ 868, 32)",
+          "url": "https://doi.org/10.3847/1538-4357/aad90e"
+        },
+        {
+          "label": "Kounkel & Covey (2019) — Untangling the Galaxy I: Local Structure and Star Formation History (AJ 158, 122)",
+          "url": "https://doi.org/10.3847/1538-3881/ab339a"
+        },
+        {
+          "label": "Kerr et al. (2021) — SPYGLASS I: Stars with Photometrically Young Gaia Luminosities (ApJ 917, 23)",
+          "url": "https://arxiv.org/abs/2105.09338"
+        },
+        {
+          "label": "Kerr, Kraus & Rizzuto (2023) — SPYGLASS IV: New Stellar Survey of Recent Star Formation within 1 kpc (ApJ 954, 134)",
+          "url": "https://doi.org/10.3847/1538-4357/ace5b3"
+        },
+        {
+          "label": "Lee, Song & Murphy (2022) — Low-mass cool dwarfs of nearby young moving groups from Gaia EDR3 (MNRAS 511, 6179)",
+          "url": "https://arxiv.org/abs/2202.02699"
+        }
+      ]
+    },
     {
       "slug": "cha-i-deep-images",
       "title": "Seven-band deep-stack images of Chamaeleon I",
