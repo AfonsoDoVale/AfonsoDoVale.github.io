@@ -24,6 +24,7 @@
     <div class="pop-mini-actions">
       <button type="button" class="pop-mini-btn" data-pop-all>All</button>
       <button type="button" class="pop-mini-btn" data-pop-none>Clear</button>
+      <button type="button" class="pop-mini-btn" data-pop-fs="interactive-map" title="Toggle fullscreen">Fullscreen ⛶</button>
     </div>
     <div class="pop-search-wrap">
       <input type="search" id="pop-search" placeholder="Search star, SpT, Gaia ID, author…" autocomplete="off" aria-label="Search literature sources">
@@ -54,6 +55,7 @@
     <p>In sky projection alone, foreground moving groups and background associations overlap seamlessly with the Chamaeleon dark clouds. Unfolding the same confirmed and probable literature sample into right-handed heliocentric Galactic coordinates—with <em>X</em> towards the Galactic Centre, <em>Y</em> in the direction of rotation (<em>l</em> = 90°) and <em>Z</em> towards the North Galactic Pole—separates the foreground swarm around 80–115 pc (ε Cha, η Cha, LCC A0, Tuc-Hor, Carina, Argus and ThOrCol) from the embedded cloud cores near 190–198 pc (Cha I, Cha II, CHA-4 and SCYA 106) and the background northern fringe of Carina–Musca beyond 200 pc.</p>
   </div>
 
+  <div class="pop-wide-band" id="xyz-3d-band">
   <div class="pop-toolbar">
     <div class="filters pop-seg" role="group" aria-label="3D camera preset">
       <button type="button" class="active" aria-pressed="true" data-xyz-snap="3d">3D</button>
@@ -68,6 +70,11 @@
     <label class="pop-toggle"><input type="checkbox" id="pop-xyz-derr"> 16–84% distance bars</label>
     <label class="pop-toggle"><input type="checkbox" id="pop-xyz-sight" checked> Sun &amp; Cha I sightline</label>
     <label class="pop-toggle"><input type="checkbox" id="pop-xyz-light"> Light backdrop</label>
+    <div class="pop-mini-actions" style="margin-left:auto">
+      <button type="button" class="pop-mini-btn" data-xyz-zoom="in" title="Zoom in">+</button>
+      <button type="button" class="pop-mini-btn" data-xyz-zoom="out" title="Zoom out">−</button>
+      <button type="button" class="pop-mini-btn" data-pop-fs="xyz-3d-band" title="Toggle fullscreen">Fullscreen ⛶</button>
+    </div>
   </div>
 
   <div class="pop-xyz-frame">
@@ -77,6 +84,7 @@
 
   <div class="pop-legend" id="pop-xyz-legend" role="group" aria-label="Filter populations in 3D view"></div>
   <div class="pop-inspector-slot" id="pop-xyz-inspector" aria-live="polite"></div>
+  </div>
 </section>
 
 <section class="note-section" id="populations-table">
@@ -252,5 +260,5 @@
   </figure>
 </section>
 
-<script defer src="assets/cha-populations/populations-data.js"></script>
-<script defer src="assets/cha-populations/populations-viewer.js"></script>
+<script defer src="assets/cha-populations/populations-data.js?v=20261205b"></script>
+<script defer src="assets/cha-populations/populations-viewer.js?v=20261205b"></script>

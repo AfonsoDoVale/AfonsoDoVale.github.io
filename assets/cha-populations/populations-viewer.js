@@ -607,6 +607,7 @@
     }
 
     const hasSearch = state.searchQuery.length > 0;
+    const ms = Math.max(0.95, Math.min(1.38, pw / 660));
     skyHits = [];
 
     // Pass 1: open probable markers
@@ -618,8 +619,8 @@
           if (st !== 'probable' || !state.onPops.has(rg)) continue;
           const p = popByKey[rg];
           ctx.globalAlpha = dim ? 0.14 : 0.92;
-          drawMarker(ctx, p.marker, sx, sy, 4.1, p.color, p.color, 1.55, true);
-          skyHits.push({ kind: 'src', id: s.id, x: sx, y: sy, r: 7, prio: 1 });
+          drawMarker(ctx, p.marker, sx, sy, 4.3 * ms, p.color, p.color, 1.65 * Math.sqrt(ms), true);
+          skyHits.push({ kind: 'src', id: s.id, x: sx, y: sy, r: 7.5 * ms, prio: 1 });
         }
       }
     }
@@ -632,8 +633,8 @@
         if (st !== 'confirmed' || !state.onPops.has(rg)) continue;
         const p = popByKey[rg];
         ctx.globalAlpha = dim ? 0.14 : 0.97;
-        drawMarker(ctx, p.marker, sx, sy, 4.4, p.color, '#111827', 0.72, false);
-        skyHits.push({ kind: 'src', id: s.id, x: sx, y: sy, r: 7.5, prio: 2 });
+        drawMarker(ctx, p.marker, sx, sy, 4.6 * ms, p.color, '#111827', 0.78, false);
+        skyHits.push({ kind: 'src', id: s.id, x: sx, y: sy, r: 8 * ms, prio: 2 });
       }
     }
 
@@ -643,8 +644,8 @@
       for (let i = 0; i < DATA.targets.length; i++) {
         const t = DATA.targets[i];
         const sx = xOfL(t.l), sy = yOfB(t.b);
-        drawMarker(ctx, 'star5', sx, sy, 4.8, '#f39c2b', '#472b09', 0.85, false);
-        skyHits.push({ kind: 'tgt', idx: i, x: sx, y: sy, r: 8.5, prio: 3 });
+        drawMarker(ctx, 'star5', sx, sy, 5.1 * ms, '#f39c2b', '#472b09', 0.9, false);
+        skyHits.push({ kind: 'tgt', idx: i, x: sx, y: sy, r: 9 * ms, prio: 3 });
       }
     }
     ctx.globalAlpha = 1;
@@ -778,6 +779,7 @@
     ctx.setLineDash([]);
 
     const hasSearch = state.searchQuery.length > 0;
+    const ms = Math.max(0.95, Math.min(1.38, pw / 430));
     pmHits = [];
 
     // Pass 1: open probable markers
@@ -790,9 +792,9 @@
           if (st !== 'probable' || !state.onPops.has(rg)) continue;
           const p = popByKey[rg];
           ctx.globalAlpha = dim ? 0.14 : 0.92;
-          drawMarker(ctx, p.marker, sx, sy, 4.1, p.color, p.color, 1.55, true);
+          drawMarker(ctx, p.marker, sx, sy, 4.3 * ms, p.color, p.color, 1.65 * Math.sqrt(ms), true);
           if (sx >= padL - 6 && sx <= padL + pw + 6 && sy >= padT - 6 && sy <= padT + ph + 6) {
-            pmHits.push({ kind: 'src', id: s.id, x: sx, y: sy, r: 7.5, prio: 1 });
+            pmHits.push({ kind: 'src', id: s.id, x: sx, y: sy, r: 8 * ms, prio: 1 });
           }
         }
       }
@@ -807,9 +809,9 @@
         if (st !== 'confirmed' || !state.onPops.has(rg)) continue;
         const p = popByKey[rg];
         ctx.globalAlpha = dim ? 0.14 : 0.97;
-        drawMarker(ctx, p.marker, sx, sy, 4.4, p.color, '#111827', 0.72, false);
+        drawMarker(ctx, p.marker, sx, sy, 4.6 * ms, p.color, '#111827', 0.78, false);
         if (sx >= padL - 6 && sx <= padL + pw + 6 && sy >= padT - 6 && sy <= padT + ph + 6) {
-          pmHits.push({ kind: 'src', id: s.id, x: sx, y: sy, r: 7.8, prio: 2 });
+          pmHits.push({ kind: 'src', id: s.id, x: sx, y: sy, r: 8.2 * ms, prio: 2 });
         }
       }
     }
@@ -844,8 +846,8 @@
         const t = DATA.targets[i];
         if (t.pma == null || t.pmd == null) continue;
         const sx = xOf(t.pma), sy = yOf(t.pmd);
-        drawMarker(ctx, 'star5', sx, sy, 4.9, '#f39c2b', '#472b09', 0.85, false);
-        pmHits.push({ kind: 'tgt', idx: i, x: sx, y: sy, r: 8.5, prio: 3 });
+        drawMarker(ctx, 'star5', sx, sy, 5.2 * ms, '#f39c2b', '#472b09', 0.9, false);
+        pmHits.push({ kind: 'tgt', idx: i, x: sx, y: sy, r: 9 * ms, prio: 3 });
       }
     }
     ctx.globalAlpha = 1;
@@ -967,7 +969,7 @@
 
   // ---------- Embedded 3D Galactic XYZ Canvas Engine ----------
   const xyzCanvas = document.getElementById('pop-xyz-canvas');
-  const cam = { yaw: 0.44, pitch: 0.28, zoom: 1.48, drag: false, lx: 0, ly: 0, moved: false };
+  const cam = { yaw: 0.44, pitch: 0.25, zoom: 1.0, drag: false, lx: 0, ly: 0, moved: false };
   let xyzHits = [];
 
   function proj3D(x, y, z, cx, cy, cz, scale, w, h) {
@@ -979,8 +981,27 @@
     const z1 = dz;
     const y2 = cp * y1 - sp * z1;
     const z2 = sp * y1 + cp * z1;
-    const persp = 960 / (960 + y2 * scale * 0.42);
+    const focal = Math.max(1150, Math.max(w, h) * 1.05);
+    const persp = focal / (focal + y2 * scale * 0.34);
     return { sx: w * 0.5 + x1 * scale * persp, sy: h * 0.5 - z2 * scale * persp, depth: y2, persp };
+  }
+
+  function autoFitScale(bx0, bx1, by0, by1, bz0, bz1, w, h, refYaw, refPitch) {
+    const cx = (bx0 + bx1) / 2, cy = (by0 + by1) / 2, cz = (bz0 + bz1) / 2;
+    const cyw = Math.cos(refYaw), syw = Math.sin(refYaw);
+    const cp = Math.cos(refPitch), sp = Math.sin(refPitch);
+    let uMin = Infinity, uMax = -Infinity, vMin = Infinity, vMax = -Infinity;
+    for (const x of [bx0, bx1]) for (const y of [by0, by1]) for (const z of [bz0, bz1]) {
+      const dx = x - cx, dy = y - cy, dz = z - cz;
+      const u = cyw * dx - syw * dy;
+      const y1 = syw * dx + cyw * dy;
+      const v = sp * y1 + cp * dz;
+      if (u < uMin) uMin = u; if (u > uMax) uMax = u;
+      if (v < vMin) vMin = v; if (v > vMax) vMax = v;
+    }
+    const padW = Math.max(110, w * 0.14);
+    const padH = Math.max(90, h * 0.18);
+    return Math.min((w - padW) / Math.max(1e-3, uMax - uMin), (h - padH) / Math.max(1e-3, vMax - vMin));
   }
 
   function drawXyz() {
@@ -1005,9 +1026,9 @@
       pts.push({ s, rg: pm[0], st: pm[1] });
     }
 
-    let xLo = state.showSightline ? -10 : 20, xHi = 140;
-    let yLo = -220, yHi = state.showSightline ? 10 : -40;
-    let zLo = -95, zHi = state.showSightline ? 10 : -10;
+    let xLo = state.showSightline ? 0 : Infinity, xHi = state.showSightline ? 0 : -Infinity;
+    let yLo = state.showSightline ? 0 : Infinity, yHi = state.showSightline ? 0 : -Infinity;
+    let zLo = state.showSightline ? 0 : Infinity, zHi = state.showSightline ? 0 : -Infinity;
     for (const { s } of pts) {
       if (s.x < xLo) xLo = s.x;
       if (s.x > xHi) xHi = s.x;
@@ -1016,25 +1037,28 @@
       if (s.z < zLo) zLo = s.z;
       if (s.z > zHi) zHi = s.z;
     }
-    const snap = (v, step, fn) => fn(v / step) * step;
+    if (!Number.isFinite(xLo)) { xLo = 0; xHi = 140; yLo = -220; yHi = 0; zLo = -90; zHi = 0; }
+    const snap = (v, s, fn) => fn(v / s) * s;
     const step = state.maxDist > 420 ? 100 : 50;
-    const bx0 = snap(xLo - 10, step, Math.floor), bx1 = snap(xHi + 10, step, Math.ceil);
-    const by0 = snap(yLo - 10, step, Math.floor), by1 = snap(yHi + 10, step, Math.ceil);
-    const bz0 = snap(zLo - 10, 25, Math.floor), bz1 = snap(zHi + 10, 25, Math.ceil);
+    const bx0 = snap(xLo - 8, 25, Math.floor), bx1 = snap(xHi + 8, 25, Math.ceil);
+    const by0 = snap(yLo - 8, 25, Math.floor), by1 = snap(yHi + 8, 25, Math.ceil);
+    const bz0 = snap(zLo - 6, 25, Math.floor), bz1 = snap(zHi + 6, 25, Math.ceil);
 
     const cx = (bx0 + bx1) / 2, cy = (by0 + by1) / 2, cz = (bz0 + bz1) / 2;
-    const span = Math.max(bx1 - bx0, by1 - by0, bz1 - bz0, 120);
-    const scale = (Math.min(w, h) * 0.56 / span) * cam.zoom;
+    const baseScale = autoFitScale(bx0, bx1, by0, by1, bz0, bz1, w, h, 0.44, 0.25);
+    const scale = baseScale * cam.zoom;
     const P = (x, y, z) => proj3D(x, y, z, cx, cy, cz, scale, w, h);
 
     // Floor grid (z = bz0)
     ctx.strokeStyle = gridCol;
     ctx.lineWidth = 0.85;
-    for (let xv = bx0; xv <= bx1; xv += step) {
+    const gxStart = Math.ceil(bx0 / step) * step;
+    const gyStart = Math.ceil(by0 / step) * step;
+    for (let xv = gxStart; xv <= bx1; xv += step) {
       const a = P(xv, by0, bz0), b = P(xv, by1, bz0);
       ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.stroke();
     }
-    for (let yv = by0; yv <= by1; yv += step) {
+    for (let yv = gyStart; yv <= by1; yv += step) {
       const a = P(bx0, yv, bz0), b = P(bx1, yv, bz0);
       ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.stroke();
     }
@@ -1060,14 +1084,14 @@
     ctx.fillStyle = lblCol;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    for (let xv = bx0; xv <= bx1; xv += step) {
+    for (let xv = gxStart; xv <= bx1; xv += step) {
       const t = P(xv, by0, bz0);
-      ctx.fillText(`${xv}`, t.sx, t.sy + 12);
+      ctx.fillText(`${xv}`, t.sx, t.sy + 14);
     }
-    for (let yv = by0; yv <= by1; yv += step) {
+    for (let yv = gyStart; yv <= by1; yv += step) {
       if (yv === by0) continue;
       const t = P(bx1, yv, bz0);
-      ctx.fillText(`${yv}`, t.sx + 16, t.sy + 6);
+      ctx.fillText(`${yv}`, t.sx + 20, t.sy + 6);
     }
     const zStep = (bz1 - bz0) > 150 ? 50 : 25;
     for (let zv = bz0; zv <= bz1; zv += zStep) {
@@ -1141,16 +1165,17 @@
       }
     }
 
+    const rBoost = Math.max(1.0, Math.min(1.42, w / 980));
     xyzHits = [];
     for (const item of drawList) {
       const { s, rg, st, pr } = item;
       const p = popByKey[rg];
       const isOpen = st !== 'confirmed';
       const dim = hasSearch && !state.searchHits.has(s.id);
-      const rad = Math.max(2.9, Math.min(6.2, (isOpen ? 3.8 : 4.2) * pr.persp));
-      ctx.globalAlpha = dim ? 0.12 : (isOpen ? 0.88 : 0.96);
-      drawMarker(ctx, p.marker, pr.sx, pr.sy, rad, p.color, isOpen ? p.color : (light ? '#0f172a' : '#05080f'), isOpen ? 1.55 : 0.75, isOpen);
-      xyzHits.push({ kind: 'src', id: s.id, x: pr.sx, y: pr.sy, r: rad + 4, prio: isOpen ? 1 : 2 });
+      const rad = Math.max(3.4, Math.min(8.0, (isOpen ? 4.3 : 4.8) * rBoost * pr.persp));
+      ctx.globalAlpha = dim ? 0.12 : (isOpen ? 0.90 : 0.97);
+      drawMarker(ctx, p.marker, pr.sx, pr.sy, rad, p.color, isOpen ? p.color : (light ? '#0f172a' : '#05080f'), isOpen ? 1.75 : 0.85, isOpen);
+      xyzHits.push({ kind: 'src', id: s.id, x: pr.sx, y: pr.sy, r: rad + 4.5, prio: isOpen ? 1 : 2 });
     }
     ctx.globalAlpha = 1;
 
@@ -1282,10 +1307,10 @@
 
   // 3D view snaps
   const snaps = {
-    '3d': { yaw: 0.44, pitch: 0.28, zoom: 1.48 },
-    'xy': { yaw: 0.0, pitch: Math.PI / 2 - 0.01, zoom: 1.25 },
-    'xz': { yaw: 0.0, pitch: 0.0, zoom: 1.25 },
-    'yz': { yaw: Math.PI / 2, pitch: 0.0, zoom: 1.25 },
+    '3d': { yaw: 0.44, pitch: 0.25, zoom: 1.0 },
+    'xy': { yaw: 0.0, pitch: Math.PI / 2 - 0.01, zoom: 0.92 },
+    'xz': { yaw: 0.0, pitch: 0.0, zoom: 1.05 },
+    'yz': { yaw: Math.PI / 2, pitch: 0.0, zoom: 0.95 },
   };
   for (const btn of document.querySelectorAll('[data-xyz-snap]')) {
     btn.addEventListener('click', () => {
@@ -1301,6 +1326,27 @@
       drawXyz();
     });
   }
+
+  for (const btn of document.querySelectorAll('[data-xyz-zoom]')) {
+    btn.addEventListener('click', () => {
+      const dir = btn.getAttribute('data-xyz-zoom');
+      cam.zoom = Math.max(0.45, Math.min(4.5, cam.zoom * (dir === 'in' ? 1.22 : 1 / 1.22)));
+      drawXyz();
+    });
+  }
+
+  for (const btn of document.querySelectorAll('[data-pop-fs]')) {
+    btn.addEventListener('click', () => {
+      const target = document.getElementById(btn.getAttribute('data-pop-fs'));
+      if (!target) return;
+      if (document.fullscreenElement === target) {
+        document.exitFullscreen?.();
+      } else {
+        target.requestFullscreen?.();
+      }
+    });
+  }
+  document.addEventListener('fullscreenchange', () => setTimeout(drawAllCanvases, 60));
 
   const rngDist = document.getElementById('pop-xyz-dmax');
   const rngDistVal = document.getElementById('pop-xyz-dmax-val');
